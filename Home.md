@@ -9,7 +9,9 @@ Welcome to the T2R_divergent_walruses wiki!
 
 
 2. Description of how you will keep the game list up-to-date: 7 points
+
 In order to keep the Game List up to date, we will use a poller and a command manager class. Whenever a player creates a new game, a command will be sent to the server to update the game list in the server model. This command will be executed on the Server Facade, and within the execution of the command, the Server Facade will all a method on the Client Proxy, which will create a command for all other connected clients and store that command in the Command Manager. The Command Manager will store these commands in a map that maps Client ID's or Auth Tokens to an array of commands for that client. Each client will have a Poller that will routinely poll the server for commands and receive the array of commands when needed. These commands will be executed on the Command Facade which will update the game list on the client when needed (if that command was in the array of commands).
 
 3. Description of how you will use authentication: 5 points
+
 When a client logs in or registers, the username and password will be stored in the server and assigned an auth token (using a UUID), which will be passed back to the client. Every time the client does something, they will pass the auth token as an identifier of who is performing the action. That will enable the server to respond immediately to that client, and then put corresponding commands in the command queue for the other clients playing the game.
