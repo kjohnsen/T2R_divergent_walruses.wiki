@@ -4,10 +4,12 @@ English Write-ups:
 
 1. Description of your web API operations (login, register, join/create game): 8 points
     a. GET or POST, request body, response body, URL (query parameters if you have them)
-* generic command pattern for all endpoints
-* thus, they will all be POST method
-* request body: parameters (server puts the command together, and because we are using a server interface, we don't need to include the command type)
-* response body: success/failure, commands for client to execute, possibly an auth token in the header
+
+Our web API operations all use the command pattern. Thus, we will only have one API url called "/excmd" with no url parameters. When the user clicks "login", "register", "create game", or "join game" on the view, Our UIFacade builds a ServerProxy object which will build the command with the referenced method and send it to the server. Because the command object is contained in the request body, all of our api calls will be POST.
+
+When the server receives the command object, the command handler calls execute and the referenced method in the command object is called on the server side. After executing the method, the handler will build the response and send it back to the client communicator. This response contains a success/failure message and commands to execute on the client side.
+
+After getting the response from the ServerProxy, Our UIFacade will then call execute on the commands that are returned in the response body (which contain the commands for that specific client). Calling execute will then call the appropriate method on the command facade, which will then change the model. Once the model is changed, the observing presenter classes will change the view. 
 
 
 2. Description of how you will keep the game list up-to-date: 7 points
