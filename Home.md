@@ -16,7 +16,7 @@ After getting the response from the ServerProxy, Our UIFacade will then call exe
 
 HTTP Method: POST
 
-Auth Token Required: For some operations
+Auth Token Required: Everything but login and register methods
 
 Request Body:
 
