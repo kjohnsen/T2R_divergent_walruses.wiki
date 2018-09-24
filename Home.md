@@ -30,11 +30,6 @@ Response Body:
  "Result": "result"
 }
 
-Error Response Body: {
-“message”: “Description of the error” }
-
-
-
 
 2. Description of how you will keep the game list up-to-date: 7 points
 
