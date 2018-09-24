@@ -30,6 +30,7 @@ Response Body:
  "Result": "result"
 }
 
+Note: The specifics of the Command and Result classes are in the UML.
 
 2. Description of how you will keep the game list up-to-date: 7 points
 
