@@ -6,13 +6,17 @@ English Write-ups:
     a. GET or POST, request body, response body, URL (query parameters if you have them)
 
 
-/user/login
+URL Path: /excmd
 
-URL Path: /user/login
+Description: /excmd is the only api operation that can be called. This is because we implemented the generic command pattern. When the user clicks "login", "register", "create game", or "join game" on the view, Our UIFacade calls the ServerProxy which will build the command with the referenced method and sends it to the server. Because the command object is contained in the request body, all of our api calls will be POST.
 
-Description: Logs in the user and returns an auth token. HTTP Method: POST
+When the server receives the command object, the command handler calls execute and the referenced method in the command object is called on the server side. After executing the method, the handler will build the response and send it back to the client communicator. This response contains a success/failure message and commands to execute on the client side.
 
-Auth Token Required: No
+After getting the response from the ServerProxy, Our UIFacade will then call execute on the commands that are returned in the response body (which contain the commands for that specific client). Calling execute will then call the appropriate method on the command facade, which will then change the model. Once the model is changed, the observing presenter classes will change the view. 
+
+HTTP Method: POST
+
+Auth Token Required: For some operations
 
 Request Body:
 
@@ -30,11 +34,6 @@ Error Response Body: {
 “message”: “Description of the error” }
 
 
-Our web API operations all use the command pattern. Thus, we will only have one API url called "/excmd" with no url parameters. When the user clicks "login", "register", "create game", or "join game" on the view, Our UIFacade calls the ServerProxy which will build the command with the referenced method and sends it to the server. Because the command object is contained in the request body, all of our api calls will be POST.
-
-When the server receives the command object, the command handler calls execute and the referenced method in the command object is called on the server side. After executing the method, the handler will build the response and send it back to the client communicator. This response contains a success/failure message and commands to execute on the client side.
-
-After getting the response from the ServerProxy, Our UIFacade will then call execute on the commands that are returned in the response body (which contain the commands for that specific client). Calling execute will then call the appropriate method on the command facade, which will then change the model. Once the model is changed, the observing presenter classes will change the view. 
 
 
 2. Description of how you will keep the game list up-to-date: 7 points
