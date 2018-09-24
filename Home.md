@@ -31,4 +31,4 @@ We use the facade pattern by creating three classes: the UIFacade and the Comman
 2. Did you use the generic command strategy or use individual commands? Why did you
 choose that strategy over the other?: 6 points
 
-We are using the generic command strategy. We choose this strategy because of the way it simplifies and streamlines our web api operations. 
+We are using the generic command strategy. We choose this strategy because of the way it simplifies and streamlines our web api operations. Furthermore, because both the ServerProxy and the ServerFacade implement the IServer class, they will have the same methods. This eliminates any risk that the ServerProxy will call a nonexistent command. 
