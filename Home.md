@@ -21,13 +21,13 @@ Auth Token Required: For some operations
 Request Body:
 
 {
- "userName": "susan", "password": "mysecret"
-// Non-empty string // Non-empty string
+ "Command": "command"
 }
 
-Errors: Request property missing or has invalid value, Internal server error Success Response Body:
+Response Body:
+
 {
-"authToken": "cf7a368f", "userName": "susan", "personID": "39f9fe46"
+ "Result": "result"
 }
 
 Error Response Body: {
