@@ -23,6 +23,10 @@ Error Response Body: {
 “message”: “Description of the error” }
 
 
+/excmd
+URL Path:
+
+
 Our web API operations all use the command pattern. Thus, we will only have one API url called "/excmd" with no url parameters. When the user clicks "login", "register", "create game", or "join game" on the view, Our UIFacade calls the ServerProxy which will build the command with the referenced method and sends it to the server. Because the command object is contained in the request body, all of our api calls will be POST.
 
 When the server receives the command object, the command handler calls execute and the referenced method in the command object is called on the server side. After executing the method, the handler will build the response and send it back to the client communicator. This response contains a success/failure message and commands to execute on the client side.
