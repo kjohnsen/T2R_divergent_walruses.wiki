@@ -1,5 +1,3 @@
-Welcome to the T2R_divergent_walruses wiki!
-
 ## English Write-ups:
 
 1. Description of your web API operations (login, register, join/create game): 8 points
