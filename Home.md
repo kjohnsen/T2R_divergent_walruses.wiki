@@ -1,6 +1,6 @@
 Welcome to the T2R_divergent_walruses wiki!
 
-English Write-ups:
+## English Write-ups:
 
 1. Description of your web API operations (login, register, join/create game): 8 points
     a. GET or POST, request body, response body, URL (query parameters if you have them)
@@ -40,7 +40,7 @@ In order to keep the Game List up to date, we will use a poller and a command ma
 When a client logs in or registers, the username and password will be stored in the server and assigned an auth token (using a UUID), which will be passed back to the client. Every time the client does something, they will pass the auth token as an identifier of who is performing the action. That will enable the server to respond immediately to that client, and then put corresponding commands in the command queue for the other clients playing the game.
 
 
-Pattern Descriptions:
+Pattern ## Descriptions:
 
 1. How did you use Facade Pattern and how does it benefit your design? (be specific and give
 examples of how it helps which classes in what way): 10 points
